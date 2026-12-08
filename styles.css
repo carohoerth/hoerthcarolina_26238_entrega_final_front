@@ -1,0 +1,317 @@
+/* Comentarios */
+@font-face {
+    font-family: "Spartan";
+    src: url(fonts/spartan/League_Spartan/LeagueSpartan-VariableFont_wght.ttf);
+    font-weight: 100 900;
+}
+
+/* -------------------selectores de universal---------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Spartan", sans-serif;
+}
+
+/*<<<<<<<<<<<<<<<<<<<HEADER>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+/* -------------------NAV---------------------------------------- */
+/* -------------------selectores de etiqueta---------------------------------------- */
+/* nav {
+    display: flex; 
+    align-items: center;
+    justify-content: space-between; 
+    padding: 10px 20px;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none; 
+} */
+
+
+/*<<<<<<<<<<<<<<<<<<<HEADER>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+/* -------------------NAV ESCIRTORIO---------------------------------------- */
+/* -------------------selectores de clase---------------------------------------- */
+
+.header {
+    display: flex;
+    justify-content: space-between ;
+    align-items: center;
+    padding: 20px 80px;
+    background-color: #e3e6f3;
+    z-index: 1000;
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.navbar li {
+    list-style: none;
+    padding: 0 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.navbar a:hover {
+    color: #088178;
+    transition: 0.3s;
+    font-size: 1.5rem;
+}
+
+/* -------------------NAV RESPONSIVE---------------------------------------- */
+/*<<<<<<<<<<<<<<<<<<<BOTÓN HAMBURGUESA>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+.mobile {
+    display: none;
+    align-items: center;
+}
+/*<<<<<<<<<<<<<<<<<<<BOTÓN CERRAR MOBIBLE  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+.close {
+    display: none;
+}
+/*<<<<<<<<<<<<<<<<<<<RESPONSIVE MENÚ DESLIZANTE EN PANTALLAS PEQUEÑAS>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+@media (max-width: 768px) {
+    .navbar {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        position: fixed;
+        top: 0;
+        right: -300px;
+        height: 100dvh;
+        width: 300px;
+        background-color: #e3e6f3;
+    }
+
+    .navbar li {
+        margin-bottom: 25px;
+    }
+
+    .mobile {
+        display: flex;
+        cursor: center;
+    }
+
+    .mobile i {
+        font-size: 24px;
+        color: #1a1a1a;
+        padding-left: 20px;
+    }
+
+    .active {
+        right: 0;
+        transition: 0.3s;
+    }
+}
+
+
+/*<<<<<<<<<<<<<<<<<<<MAIN>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+/* -------------------HERO ESCRITORIO---------------------------------------- */
+/* -------------------selectores de clase (.hero)---------------------------------------- */
+
+.hero {
+    width: 100%;
+    /*height: calc(100vh - 105px);*/ /*para que ocupe todo el alto de la pagino menos el header*/
+    height: 95vh;
+    background-image:url(assets/hero/hero4.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 80px;
+
+   
+
+    position: relative;
+}
+
+.hero .hero-content {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    z-index: 1;
+    text-align: right;
+}
+
+.hero-content h4 {
+    color: #008f83;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+
+.hero-content h1 {
+    color: #111;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.hero-content h2 {
+    color: #008f83;
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+
+.hero-content p {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    background-color: #008f83;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.hero .hero-content button:hover {
+    background-color: #006f66;
+    transition: 0.3s;
+}
+
+/* -------------------HERO RESPONSIVE---------------------------------------- */
+@media (max-width: 1200px) {
+    .hero {
+        padding-right: 0 60px;
+    }
+
+    .hero .hero-content {
+        width: 55%;
+    }
+
+    .hero .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    .hero .hero-content p {
+        font-size: 0.9rem;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .hero {
+        height: 70vh;
+        padding: 0 40px;
+        justify-content: top center;
+    }
+
+    .hero .hero-content {
+        width: 80%;
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero .hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero .hero-content h4 {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        height: 60vh;
+        padding: 0 20px;
+        background-position: 55% center;
+    }
+
+    .hero .hero-content {
+        width: 90%;
+    }
+
+    .hero .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero .hero-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero .hero-content p {
+        font-size: 0.8rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------BANNER---------------------------------------- */
+/* -------------------selectores de clase (.banner)---------------------------------------- */
+/* .banner {
+    width: 100%;
+    height: 20vh;
+    background-image:url(assets/banner/b19.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+}
+
+.banner h4 {
+    color: #fff;
+    font-size: 1rem;
+}
+
+.banner h2{
+    color: #fff;
+    font-size: 30px;
+    font-family: 'Roboto', sans-serif  ;
+}
+
+
+.banner h2 span {
+    color: red;
+}
+
+@media (max-width: 768px) {
+
+    .banner h2 {
+        justify-content: center;
+    }
+
+    .hero {
+        justify-content: center;
+    }
+} */
+
+/*<<<<<<<<<<<<<<<<<<<FOOTER>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
