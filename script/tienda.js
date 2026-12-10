@@ -1,4 +1,4 @@
-//obtener productos de la api
+//obtener productos de la api: conexion de tienda.js con mock api
 
 let productosGlobales = [];
 
@@ -12,7 +12,7 @@ fetch("https://fakestoreapi.com/products")
 console.log(productosGlobales);
 
 
-// Generar el html de los productos y mostrarlos en cards con JS
+// Generar el html de los productos y mostrarlos en cards con JS: creación de cards html con js
 
 function crearCardProducto(producto) {
     const titulo = producto.title.substring(0, 20) + "...";
@@ -35,7 +35,7 @@ function crearCardProducto(producto) {
     `;
 }
 
-//DOM
+//DOM: renderizado con mao
 
 function dibujarProductos(productos) {
     const contenedor= document.querySelector(".productos-container");
@@ -44,7 +44,7 @@ function dibujarProductos(productos) {
 }
 
 
-// Crear evento click en los botones "Agregar"
+// Crear evento click en los botones "Agregar al carrito" y "Ver descripción" de cada producto
 
 function adjuntarEventos(){
     productosGlobales.forEach(producto => {
@@ -67,45 +67,51 @@ function adjuntarEventos(){
     });
 }
 
-//agregar al carrtio
+//función agregar al carrito
 
 function agregarAlCarrito(producto) {
     let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-    carrito.push({
+
+    const indiceExistente = carrito.findIndex(item => item.id === producto.id);
+
+    if(indiceExistente !== -1) {
+        carrito[indiceExistente].cantidad++;
+    }
+    else {
+         carrito.push({
         id: producto.id,
         title: producto.title,
         price: producto.price,
         image: producto.image,
         cantidad: 1
     });
+    }
 
     localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 //abrir modal
 
-// function abrirModal(producto) {
-//     const modal = document.createElement("div");
-//     modal.classList.add("modal");
-//     modal.innerHTML = `
-//         <div class="modal-content">
-//             <span class="close">&times;</span>
-//             <h2>${producto.title}</h2>
-//             <img src="${producto.image}" alt="${producto.title}">
-//             <p>${producto.description}</p>
-//             <h4>$${producto.price.toFixed(2)}</h4>
-//         </div>
-//     `;
-//     document.body.appendChild(modal);
+function abrirModal(producto) {
+    document.getElementById("modalImagen").src = producto.image;
+    document.getElementById('modalImagen').alt = producto.title;
+    document.getElementById('modalTitulo').textContent = producto.title;
+    document.getElementById('modalDescripcion').textContent = producto.description;
+    document.getElementById('modalPrecio').textContent = `$${producto.price.toFixed(2)}`;
+    document.getElementById('overlayModal').classList.add('visible');
+}
 
-//     const span = modal.querySelector(".close");
-//     span.onclick = function() {
-//         modal.remove();
-//     }
+function cerrarModal() {
+    document.getElementById('overlayModal').classList.remove('visible');
+}
 
-//     window.onclick = function(event) {
-//         if (event.target == modal) {
-//             modal.remove();
-//         }
-//     }
-// }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('btnCerrarModal').addEventListener('click', cerrarModal);
+    document.getElementById('overlayModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('overlayModal')) {
+            cerrarModal();
+        }
+    });
+
+})
